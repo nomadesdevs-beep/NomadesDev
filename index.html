@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NomadesDev</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter', sans-serif; }
+    body { background:#000; color:#fff; overflow-x:hidden; }
+    section { padding:80px 20px; }
+    h1,h2,h3 { font-weight:800; }
+    .container { max-width:1200px; margin:auto; }
+    .btn {
+      display:inline-block;
+      background:#f97316;
+      color:#fff;
+      padding:16px 32px;
+      border-radius:16px;
+      text-decoration:none;
+      font-weight:600;
+      transition:0.3s;
+    }
+    .btn:hover { transform:scale(1.05); background:#ea580c; }
+
+    /* HERO */
+    .hero {
+      height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      position:relative;
+      background:linear-gradient(to bottom, rgba(249,115,22,0.15), transparent, #000);
+    }
+    .hero h1 { font-size:clamp(2rem,5vw,4rem); margin-bottom:20px; }
+    .hero p { font-size:clamp(1rem,2vw,1.3rem); color:#ccc; margin-bottom:40px; }
+
+    /* CARDS */
+    .grid { display:grid; gap:30px; }
+    @media(min-width:768px){ .grid-3{ grid-template-columns:repeat(3,1fr);} }
+
+    .card {
+      background:#111;
+      border:1px solid #f97316;
+      border-radius:20px;
+      padding:30px;
+      transition:0.3s;
+    }
+    .card:hover { box-shadow:0 0 25px rgba(249,115,22,0.3); }
+    .card h3 { margin-bottom:10px; }
+    .price { color:#f97316; font-weight:700; margin-bottom:10px; }
+    ul { list-style:none; margin-top:20px; }
+    ul li { margin-bottom:10px; font-size:0.9rem; }
+
+    /* CAROUSEL */
+    .carousel { position:relative; max-width:600px; margin:auto; }
+    .carousel-card { display:none; }
+    .carousel-card.active { display:block; animation:fade 0.5s ease-in-out; }
+    @keyframes fade { from{opacity:0;} to{opacity:1;} }
+    .carousel-controls {
+      position:absolute;
+      top:50%;
+      width:100%;
+      display:flex;
+      justify-content:space-between;
+      transform:translateY(-50%);
+    }
+    .carousel-controls button {
+      background:#222;
+      border:none;
+      color:#fff;
+      padding:10px;
+      border-radius:50%;
+      cursor:pointer;
+      transition:0.3s;
+    }
+    .carousel-controls button:hover { background:#f97316; }
+
+    footer { text-align:center; padding:30px; border-top:1px solid #222; font-size:0.8rem; color:#777; }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <img src="logo.png" alt="NomadesDev" width="120" style="margin-bottom:20px;">
+      <h1>Transformamos ideias em <span style="color:#f97316;">presença digital de alto impacto</span></h1>
+      <p>Sites rápidos, modernos e estratégicos para empresas que querem dominar o digital.</p>
+      <a href="https://wa.me/5515992858409" target="_blank" class="btn">Falar no WhatsApp</a>
+    </div>
+  </section>
+
+  <!-- QUEM SOMOS -->
+  <section>
+    <div class="container" style="text-align:center;">
+      <h2>Quem Somos</h2>
+      <p style="color:#ccc; margin-top:20px;">A NomadesDev é especializada em desenvolvimento web profissional, criando experiências digitais estratégicas com foco em performance, design premium e conversão.</p>
+    </div>
+  </section>
+
+  <!-- MISSÃO VISÃO VALORES -->
+  <section style="background:#0a0a0a;">
+    <div class="container grid grid-3">
+      <div class="card">
+        <h3 style="color:#f97316;">Missão</h3>
+        <p>Desenvolver sites de alta performance que posicionem empresas no digital com profissionalismo e eficiência.</p>
+      </div>
+      <div class="card">
+        <h3 style="color:#f97316;">Visão</h3>
+        <p>Ser referência em desenvolvimento web moderno, unindo tecnologia, estratégia e design.</p>
+      </div>
+      <div class="card">
+        <h3 style="color:#f97316;">Valores</h3>
+        <p>Compromisso, inovação, transparência, foco em resultados e excelência técnica.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANOS CAROUSEL -->
+  <section>
+    <div class="container" style="text-align:center; margin-bottom:40px;">
+      <h2>Nossos Planos</h2>
+      <p style="color:#aaa; margin-top:10px;">Escolha a melhor solução para seu negócio</p>
+    </div>
+
+    <div class="carousel">
+      <div class="carousel-card active card">
+        <h3>Site One-Page Básico</h3>
+        <div class="price">R$ 800 – R$ 1.200</div>
+        <p>Prazo: 3–5 dias</p>
+        <ul>
+          <li>Criação do repositório</li>
+          <li>Personalização do template</li>
+          <li>Conteúdo básico</li>
+          <li>Formulário funcional</li>
+          <li>Responsivo</li>
+          <li>Deploy na Vercel</li>
+        </ul>
+        <a href="https://wa.me/5515992858409" target="_blank" class="btn" style="margin-top:20px;">Solicitar Orçamento</a>
+      </div>
+
+      <div class="carousel-card card">
+        <h3>Site Institucional Profissional</h3>
+        <div class="price">R$ 1.500 – R$ 2.500</div>
+        <p>Prazo: 5–8 dias</p>
+        <ul>
+          <li>Tudo do Pacote Básico</li>
+          <li>SEO básico</li>
+          <li>Google Analytics</li>
+          <li>Mapa avançado</li>
+          <li>Otimização de performance</li>
+        </ul>
+        <a href="https://wa.me/5515992858409" target="_blank" class="btn" style="margin-top:20px;">Solicitar Orçamento</a>
+      </div>
+
+      <div class="carousel-card card">
+        <h3>Site Premium + Gestão</h3>
+        <div class="price">R$ 3.000 – R$ 4.500</div>
+        <p>Prazo: 7–12 dias</p>
+        <ul>
+          <li>Tudo do Pacote Profissional</li>
+          <li>Painel ou CMS</li>
+          <li>SEO avançado</li>
+          <li>Core Web Vitals 90-100</li>
+          <li>30 dias suporte</li>
+        </ul>
+        <a href="https://wa.me/5515992858409" target="_blank" class="btn" style="margin-top:20px;">Solicitar Orçamento</a>
+      </div>
+
+      <div class="carousel-controls">
+        <button onclick="prevSlide()">❮</button>
+        <button onclick="nextSlide()">❯</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section style="text-align:center; background:#0a0a0a;">
+    <h2>Pronto para elevar sua presença digital?</h2>
+    <br>
+    <a href="https://wa.me/5515992858409" target="_blank" class="btn">Falar com Especialista</a>
+  </section>
+
+  <footer>
+    © 2025 NomadesDev - Todos os direitos reservados.
+  </footer>
+
+  <script>
+    let index = 0;
+    const slides = document.querySelectorAll('.carousel-card');
+
+    function showSlide(i){
+      slides.forEach(slide => slide.classList.remove('active'));
+      slides[i].classList.add('active');
+    }
+
+    function nextSlide(){
+      index = (index + 1) % slides.length;
+      showSlide(index);
+    }
+
+    function prevSlide(){
+      index = (index - 1 + slides.length) % slides.length;
+      showSlide(index);
+    }
+
+    setInterval(nextSlide, 5000);
+  </script>
+
+</body>
+</html>
